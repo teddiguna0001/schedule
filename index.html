@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS SWE DSA Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: finance-terminal notebook. Navy masthead, gold rules, one calm card list of days, tracker panels below. */
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --ink:#142033; --muted:#5b6577; --line:#d9dfe9;
+  --navy:#0b1f3a; --accent:#a8820f; --accent-soft:#f6efd6; --ok:#1c7c4d; --check:#fbf5df;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a1424; --surface:#111e33; --ink:#e6ebf4; --muted:#93a1b8; --line:#243653;
+    --navy:#071223; --accent:#d8b23a; --accent-soft:#2a2610; --ok:#4cc58a; --check:#1d2616; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a1424; --surface:#111e33; --ink:#e6ebf4; --muted:#93a1b8; --line:#243653;
+  --navy:#071223; --accent:#d8b23a; --accent-soft:#2a2610; --ok:#4cc58a; --check:#1d2616; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.mast{background:var(--navy);color:#fff;border-bottom:3px solid var(--accent)}
+.mast .wrap{padding-top:28px;padding-bottom:26px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d8b23a}
+h1{font-family:var(--serif);font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:8px 0 10px;text-wrap:balance;font-weight:700}
+.mast p{margin:0;max-width:62ch;color:#c4cee0}
+nav.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.top a{white-space:nowrap;text-decoration:none;padding:6px 12px;border-radius:6px;font-size:14px;color:var(--muted)}
+nav.top a:hover,nav.top a:focus-visible{background:var(--accent-soft);color:var(--ink);outline:none}
+section{padding:36px 0 8px}
+h2{font-family:var(--serif);font-size:26px;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .tab[aria-pressed="true"]{border-color:var(--accent)}
+.tab:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:200px;flex:1;max-width:320px}
+.day{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden}
+.day.chk{border-left-color:var(--accent);background:var(--check)}
+.day.done{border-left-color:var(--ok)}
+.day.today{box-shadow:0 0 0 2px var(--accent)}
+.dh{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left}
+.dd{font-family:var(--mono);font-size:13px;min-width:92px;font-variant-numeric:tabular-nums}
+.dd small{display:block;color:var(--muted);font-size:12px}
+.dt{flex:1;min-width:0}
+.dt strong{display:block;font-size:16px}
+.dt span{font-size:13px;color:var(--muted)}
+.badge{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);white-space:nowrap}
+.hrs{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.cb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);padding:4px 6px;cursor:pointer}
+.cb input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.row{display:flex;align-items:stretch}
+.row .dh{flex:1}
+.body{display:none;padding:2px 14px 14px;border-top:1px solid var(--line)}
+.day.open .body{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding-top:12px}
+.body h4{margin:0 0 3px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-family:var(--mono);font-weight:500}
+.body p{margin:0;font-size:14px}
+.split{display:flex;flex-wrap:wrap;gap:6px}
+.split span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.review{background:var(--surface);border:1px dashed var(--accent);border-radius:8px;padding:14px;margin:4px 0 22px}
+.review h3{margin:0 0 4px;font-size:16px}
+.review .note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.review .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.review label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:3px}
+textarea{width:100%;font:inherit;font-size:14px;min-height:62px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy);color:#fff;font-weight:500;font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.step b{font-family:var(--mono);font-size:12px;color:var(--accent);display:block;margin-bottom:2px}
+.ladder{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.ladder summary{cursor:pointer;padding:11px 14px;font-weight:600;list-style:none}
+.ladder summary::-webkit-details-marker{display:none}
+.ladder summary::before{content:"+";font-family:var(--mono);color:var(--accent);margin-right:10px}
+.ladder[open] summary::before{content:"-"}
+.ladder .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0 14px 14px}
+.ladder h4{margin:0 0 3px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-family:var(--mono);font-weight:500}
+.ladder p{margin:0;font-size:14px}
+.trk td.c,.trk th.c{text-align:center}
+.trk input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.score div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.score select{font:inherit;margin-top:6px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-size:13.5px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px}
+@media (max-width:560px){.dd{min-width:70px}.hrs{display:none}.dh{padding:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">Goldman Sachs SWE | Phase 1 | 03 Dec 2026 to 31 Dec 2026</div>
+  <h1>Python DSA first pass in 29 days</h1>
+  <p>A date-wise plan from Python basics to trees, graphs, heaps and basic DP. Five to six focused hours a day, one checkpoint every seventh day, one assessment on 31 December. This builds a foundation, not mastery. January adds SQL, harder problems and projects.</p>
+</div></header>
+<nav class="top"><div class="wrap">
+  <a href="#plan">Daily plan</a><a href="#coverage">Coverage</a><a href="#method">Method</a><a href="#ladders">Approach ladders</a><a href="#trackers">Trackers</a>
+</div></nav>
+
+<main class="wrap">
+<section id="plan">
+  <h2>Daily plan</h2>
+  <p class="lead">Open a day to see subtopics, learning tasks and practice problems. Tick the box when the day is done. Progress is saved in this browser only.</p>
+  <div class="stats">
+    <div class="stat"><b id="sDays">0 / 29</b><span>days completed</span><div class="bar"><i id="barDays"></i></div></div>
+    <div class="stat"><b id="sHours">0</b><span>planned hours completed</span></div>
+    <div class="stat"><b id="sNext">-</b><span>next unfinished day</span></div>
+    <div class="stat"><b id="sLeft">-</b><span>days left in December</span></div>
+  </div>
+  <div class="controls">
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by week"></div>
+    <input type="search" id="q" placeholder="Search topics or problems" aria-label="Search the plan">
+  </div>
+  <div id="days"></div>
+</section>
+
+<section id="coverage">
+  <h2>Syllabus coverage map</h2>
+  <p class="lead">Where each topic from your DSA syllabus lands on the calendar.</p>
+  <div class="tbl"><table id="covT"><thead><tr><th>Syllabus section</th><th>Dates</th><th>Covered</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p class="lead">The same daily rhythm and the same four steps for every problem.</p>
+  <div class="steps">
+    <div class="step"><b>LEARN 2 h</b>Study the concept, explain it aloud, dry-run examples on paper.</div>
+    <div class="step"><b>CODE 1.5 h</b>Implement the structure or algorithm from a blank file.</div>
+    <div class="step"><b>PRACTICE 1 h</b>Solve the listed problems using the 3-stage method.</div>
+    <div class="step"><b>REVISE + EXTRA 1 h</b>Redo an older problem cold, add one timed problem, update the error log.</div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1 UNDERSTAND</b>Restate the problem. List inputs, outputs, constraints and three edge cases.</div>
+    <div class="step"><b>2 BRUTE FORCE</b>Write the simplest correct solution and state its time and space.</div>
+    <div class="step"><b>3 IMPROVE</b>Find the bottleneck, name the pattern, reach the optimal version. Try variants without sorting or without an extra hashmap.</div>
+    <div class="step"><b>4 VERIFY</b>Dry-run a small case. Note complexity, common mistakes and follow-ups.</div>
+  </div>
+  <p class="lead">Stuck for 25 to 30 minutes? Read only the hint, close it, code it yourself, and re-solve the next day without help.</p>
+</section>
+
+<section id="ladders">
+  <h2>Approach ladders</h2>
+  <p class="lead">Brute force, improved and optimal approaches for 12 key problems. Write your own version of each before opening it.</p>
+  <div id="lad"></div>
+</section>
+
+<section id="trackers">
+  <h2>Trackers</h2>
+  <p class="lead">DSA topic tracker and the 31 December assessment scorecard. Saved in this browser only.</p>
+  <div class="tbl"><table class="trk" id="dsaT"><thead><tr><th>Topic</th><th class="c">Learned</th><th class="c">Implemented</th><th class="c">Easy practice</th><th class="c">Medium practice</th><th class="c">Revised</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:28px">Monthly assessment scorecard</h2>
+  <p class="lead">Closed notes, 3 hours, six unseen problems: two easy, three easy-to-medium, one medium. Rate each skill from 1 to 5.</p>
+  <div class="score" id="score"></div>
+  <p class="lead" style="margin-top:14px">Five or more problems solved alone: move on to harder January patterns. Three or four: hold the difficulty one more week and re-solve misses. Two or fewer: repeat the checkpoint weeks for your weakest topics.</p>
+  <div class="actions"><button class="btn" id="reset" type="button">Reset all saved progress</button></div>
+</section>
+</main>
+<footer><div class="wrap">Personal study plan. Topic priorities are your own, not official Goldman Sachs weightings. Problem numbers refer to LeetCode.</div></footer>
+
+<script>
+const DATA = {"days": [{"date": "2026-12-03", "topic": "Python Fundamentals I", "sub": "Variables, data types (int, float, str, bool), input/output, f-strings, arithmetic/comparison/logical operators, if / elif / else.", "learn": "Install Python 3 and VS Code. Learn syntax with small examples and trace each line by hand. Write programs that read input and print formatted output.", "practice": "6 exercises: swap two numbers, even/odd, largest of three, simple calculator, leap year, grade calculator.", "project": "Create GitHub repo 'dsa-python'; commit Day 1 code.", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-04", "topic": "Loops and Functions", "sub": "for with range, while, break, continue, nested loops, def, parameters, return values, default arguments, local vs global scope.", "learn": "Understand loop control flow by dry-running on paper. Write reusable functions and call them from a main block.", "practice": "6 exercises (loop version, then function version): sum of digits, factorial, prime check, reverse a number, Fibonacci first n terms, triangle star pattern.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-05", "topic": "Python Collections", "sub": "Lists (append, insert, pop, slicing), tuples, sets, dictionaries (get, items, setdefault), list comprehension, nested lists.", "learn": "Learn each collection's operations and their time complexity (list index O(1), list insert O(n), set/dict lookup O(1) average). Implement basic operations manually.", "practice": "6 exercises: remove duplicates using a set, word frequency with a dict, find min/max without built-ins, rotate a list by k, squares via list comprehension, merge two dicts.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-06", "topic": "Strings, Built-ins and Sorting", "sub": "String immutability, slicing, split/join/strip/find, ord/chr, built-ins (len, sum, min, max, enumerate, zip, any, all), sorted() vs list.sort(), key= and lambda, collections.Counter and defaultdict.", "learn": "Learn useful built-ins for DSA. Understand stable sorting and custom sort keys. Implement bubble sort manually, then compare with sorted().", "practice": "6 exercises: reverse a string, count vowels, simple palindrome check, sort tuples by second element, sort words by length, first non-repeating character using Counter.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-07", "topic": "Complexity Analysis and Basic Recursion", "sub": "Time and space complexity, Big O (O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)), best/average/worst case, dropping constants, base case, recursive call stack.", "learn": "Learn to read code and derive complexity (single loop, nested loop, halving loop). Trace recursion for factorial on paper with a call-stack diagram.", "practice": "Classify complexity of 10 given snippets. Write recursively: factorial, Fibonacci, sum of list, power(x, n), reverse string. Time 'has duplicate' as O(n²) vs O(n) with the time module.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-08", "topic": "Arrays and HashMaps I", "sub": "Array traversal, insertion, deletion, searching, frequency counting, dict operations, Two Sum.", "learn": "Implement array operations in Python. Learn the 3-stage method on Two Sum: brute force O(n²), sort + two pointers O(n log n), hashmap O(n).", "practice": "Two Sum (LC 1), Contains Duplicate (LC 217), Valid Anagram (LC 242), second largest element. Write complexity and one edge case for each.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-09", "topic": "WEEK 1 CHECKPOINT", "sub": "Python basics, collections, strings, sorting, complexity, recursion basics, arrays and hashmaps I.", "learn": "Timed assessment from a blank file (no notes). Mark every topic Understood / Shaky / Not understood. Re-learn the two weakest topics.", "practice": "Re-code from scratch: Two Sum (20 min), word frequency (10 min), factorial recursion (10 min), 10-question complexity quiz (20 min). Fill the Week 1 review form.", "project": "None", "hours": 5.0, "split": [["Timed test", 1.5], ["Error analysis", 1], ["Re-learn", 1.5], ["Re-solve", 0.5], ["Review form", 0.5]]}, {"date": "2026-12-10", "topic": "Prefix Sums and Subarray Sum = K", "sub": "Prefix sum array, range sum queries, prefix sum + hashmap, negatives and zeros as edge cases.", "learn": "Learn why prefix[j] - prefix[i] gives a subarray sum. Derive Subarray Sum = K: brute O(n²) → prefix + hashmap O(n).", "practice": "Range Sum Query Immutable (LC 303), Subarray Sum Equals K (LC 560), Product of Array Except Self (LC 238, without division), Find Pivot Index (LC 724).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-11", "topic": "Kadane, Duplicates, Missing and Repeated", "sub": "Kadane's Algorithm, in-place duplicate removal, finding missing and repeated elements (sum formula, XOR, set).", "learn": "Derive Kadane from the brute-force O(n²) idea: extend or restart a subarray. Learn the read/write two-pointer pattern for in-place removal.", "practice": "Maximum Subarray (LC 53), Remove Duplicates from Sorted Array (LC 26), Missing Number (LC 268, solve without a hashmap), Set Mismatch (LC 645). Handle all-negative input.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-12", "topic": "Three Sum, Top K Frequent, Group Anagrams", "sub": "Sort + two pointers with duplicate skipping, frequency map + bucket sort, canonical keys (sorted string vs count tuple).", "learn": "Learn why sorting enables two pointers. Compare Top K via sorting O(n log n) and via buckets O(n). Compare sorted-key vs count-key grouping.", "practice": "3Sum (LC 15), Two Sum II (LC 167), Top K Frequent Elements (LC 347), Group Anagrams (LC 49). State brute, improved and optimal for each.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-13", "topic": "Strings and Two-Pointer Technique", "sub": "String traversal and manipulation, palindromes, anagrams, character frequency, opposite-end and same-direction two pointers.", "learn": "Learn when two pointers apply (sorted input, symmetric check, in-place edits). Implement palindrome check with and without extra space.", "practice": "Valid Palindrome (LC 125), Reverse String (LC 344), Longest Common Prefix (LC 14), Move Zeroes (LC 283), Container With Most Water (LC 11).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-14", "topic": "Sliding Window", "sub": "Fixed-size and variable-size windows, window state (set, dict, counter), shrink conditions, Longest Substring Without Repeating Characters.", "learn": "Learn both window templates. Derive LC 3: brute O(n³) → set-based window O(n) → last-index hashmap jump O(n).", "practice": "Maximum sum subarray of size K, Longest Substring Without Repeating Characters (LC 3), Best Time to Buy and Sell Stock (LC 121), Minimum Size Subarray Sum (LC 209), longest substring with at most K distinct characters.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-15", "topic": "Stack", "sub": "Stack with a Python list, Stack class (push, pop, peek, is_empty), LIFO use cases, matching brackets, Min Stack.", "learn": "Implement a Stack class and test with edge cases (pop on empty). Learn the matching-pairs pattern. Min Stack with two stacks, then with (value, current_min) tuples.", "practice": "Valid Parentheses (LC 20), Min Stack (LC 155), Evaluate Reverse Polish Notation (LC 150), Backspace String Compare (LC 844), reverse a string using a stack.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-16", "topic": "WEEK 2 CHECKPOINT", "sub": "Prefix sums, Kadane, hashmap patterns, strings, two pointers, sliding window, stack.", "learn": "Four timed problems from a blank file, no hints. Then check against the solution, record mistakes, and re-solve any failed problem.", "practice": "Subarray Sum Equals K (30 min), Longest Substring Without Repeating Characters (25 min), Valid Parentheses (15 min), 3Sum (35 min). Fill the Week 2 review form.", "project": "None", "hours": 5.0, "split": [["Timed test", 1.5], ["Error analysis", 1], ["Re-learn", 1.5], ["Re-solve", 0.5], ["Review form", 0.5]]}, {"date": "2026-12-17", "topic": "Queue and Monotonic Stack", "sub": "Queue with collections.deque (why list.pop(0) is O(n)), Queue class, Circular Queue, monotonic stack, Next Greater Element, BFS idea with a queue.", "learn": "Implement Queue with deque and Circular Queue with an array and modulo pointers. Learn the monotonic stack: keep the stack ordered, pop while the new element breaks the order.", "practice": "Design Circular Queue (LC 622), Implement Queue using Stacks (LC 232), Next Greater Element I (LC 496), Daily Temperatures (LC 739). Compare brute O(n²) vs stack O(n).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-18", "topic": "Linked Lists I", "sub": "Node class, singly linked list, traversal, insert at head/tail/position, delete by value, reverse linked list, head = None edge case.", "learn": "Draw pointer diagrams on paper before coding. Implement a LinkedList class with insert, delete, search, length. Reverse iteratively (prev, curr, next), then recursively.", "practice": "Reverse Linked List (LC 206, both ways), Middle of the Linked List (LC 876), print list, delete head/tail/middle node, length of list. Note common mistakes: losing the next pointer.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-19", "topic": "Linked Lists II", "sub": "Doubly linked list, dummy-node technique, Merge Two Sorted Lists, cycle detection (hash set vs fast and slow pointers), cycle start.", "learn": "Implement a doubly linked list with insert/delete. Learn Floyd's fast and slow pointer idea and why it uses O(1) space.", "practice": "Merge Two Sorted Lists (LC 21), Linked List Cycle (LC 141), Linked List Cycle II (LC 142), Palindrome Linked List (LC 234), Remove Nth Node From End (LC 19).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-20", "topic": "Binary Search I", "sub": "Binary search fundamentals, mid = lo + (hi - lo) // 2, loop invariant, first and last occurrence, lower and upper bound, bisect_left / bisect_right.", "learn": "Implement iterative binary search and write the invariant in a comment. Implement lower_bound and upper_bound yourself, then compare with the bisect module.", "practice": "Binary Search (LC 704), Find First and Last Position (LC 34), Search Insert Position (LC 35), Sqrt(x) (LC 69). Compare linear O(n) vs O(log n) on 10⁶ elements.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-21", "topic": "Binary Search II", "sub": "Search in rotated sorted array, minimum in rotated array, binary search on answer, monotonic yes/no condition, search-space reduction.", "learn": "Learn to identify the sorted half in a rotated array. Learn the 'binary search on answer' template: define can_do(x), find the smallest feasible x.", "practice": "Search in Rotated Sorted Array (LC 33), Find Minimum in Rotated Sorted Array (LC 153), Find Peak Element (LC 162), Koko Eating Bananas (LC 875).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-22", "topic": "Recursion and Backtracking", "sub": "Recursion tree, base cases, call stack, choose-explore-unchoose template, subsets, permutations, pruning basics.", "learn": "Draw the recursion tree for subsets of [1,2,3] before coding. Implement the backtracking template and note complexity: subsets O(2ⁿ), permutations O(n!).", "practice": "Subsets (LC 78), Permutations (LC 46), Generate Parentheses (LC 22), recursive sum of digits, recursive power set printing.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-23", "topic": "WEEK 3 CHECKPOINT", "sub": "Queue, monotonic stack, linked lists, binary search, recursion and backtracking.", "learn": "Four timed problems from a blank file, no hints. Record mistakes in the error log and re-solve failures without looking at the solution.", "practice": "Reverse Linked List (15 min), Linked List Cycle (15 min), Search in Rotated Sorted Array (25 min), Subsets (25 min). Fill the Week 3 review form.", "project": "None", "hours": 5.0, "split": [["Timed test", 1.5], ["Error analysis", 1], ["Re-learn", 1.5], ["Re-solve", 0.5], ["Review form", 0.5]]}, {"date": "2026-12-24", "topic": "Trees I", "sub": "Tree terminology (root, leaf, parent, child, height, depth, level, subtree), TreeNode class, tree representation, preorder, inorder, postorder.", "learn": "Build a small tree by hand in code. Implement the three traversals recursively; implement iterative inorder with a stack. Trace each traversal order on paper.", "practice": "Preorder (LC 144), Inorder (LC 94), Postorder (LC 145), Maximum Depth of Binary Tree (LC 104), count nodes, sum of all leaf nodes.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-25", "topic": "Trees II", "sub": "Level-order traversal with deque, tree height, diameter, comparing and mirroring trees, BST property, path sum.", "learn": "Implement level-order using a queue and the level-size loop. Learn the recursion pattern: solve left, solve right, combine at the node.", "practice": "Level Order Traversal (LC 102), Same Tree (LC 100), Invert Binary Tree (LC 226), Symmetric Tree (LC 101), Diameter of Binary Tree (LC 543), Path Sum (LC 112), Validate BST (LC 98).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-26", "topic": "Graph Fundamentals", "sub": "Vertex, edge, directed/undirected, degree, connected component, cycle, adjacency list (dict of lists), BFS, DFS (recursive and iterative), visited set.", "learn": "Convert an edge list to an adjacency list. Implement BFS with deque and DFS recursively and with a stack. Learn why a visited set prevents infinite loops.", "practice": "BFS and DFS traversal order on a sample graph, Find if Path Exists (LC 1971), Number of Islands (LC 200), Flood Fill (LC 733), count connected components.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-27", "topic": "Heaps and Sorting", "sub": "Min heap, max heap, heapq (heappush, heappop, heapify, nlargest), max heap via negation, Top K problems, merge sort, quick sort, sorting complexity.", "learn": "Learn the heap as a complete binary tree stored in a list. Implement merge sort and quick sort by hand. Build a complexity table: best, average, worst, space, stability.", "practice": "Kth Largest Element in an Array (LC 215), Last Stone Weight (LC 1046), K Closest Points to Origin (LC 973), re-solve Top K Frequent with a heap. Compare heap O(n log k) vs sort O(n log n).", "project": "None", "hours": 6.0, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1.5], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-28", "topic": "Greedy, Bit Manipulation and Mathematics", "sub": "Greedy choice idea, bitwise AND/OR/XOR, shifts, bit masks, GCD (Euclid), LCM, prime numbers, sieve, factorial.", "learn": "Learn when greedy works and how to justify it. Implement check/set/clear bit, gcd, lcm, is_prime, sieve of Eratosthenes.", "practice": "Assign Cookies (LC 455), Jump Game (LC 55), Best Time to Buy and Sell Stock II (LC 122), Single Number (LC 136), Number of 1 Bits (LC 191), Power of Two (LC 231), Count Primes (LC 204).", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-29", "topic": "Basic Dynamic Programming", "sub": "What DP is (overlapping subproblems, optimal substructure), recursion vs memoization vs tabulation, space optimization.", "learn": "Solve Fibonacci three ways: plain recursion O(2ⁿ), memoization with a dict / functools.lru_cache O(n), tabulation O(n), then O(1) space. Learn the state, transition, base case steps.", "practice": "Climbing Stairs (LC 70), House Robber (LC 198), Min Cost Climbing Stairs (LC 746), Coin Change (LC 322, introduction only). Write state and transition for each.", "project": "None", "hours": 5.5, "split": [["Learn", 2], ["Code", 1.5], ["Practice", 1], ["Revise", 0.5], ["Extra", 0.5]]}, {"date": "2026-12-30", "topic": "WEEK 4 CHECKPOINT and Full Revision", "sub": "Trees, graph basics, heaps and sorting, greedy, bits and math, DP, plus one revision pass over every topic A to L.", "learn": "From a blank file, re-implement: Stack, Queue, linked list reverse, binary search, BFS, DFS, heap Top K, merge sort. Update your pattern cheat sheet (one line per pattern).", "practice": "Mixed timed set: Level Order (20 min), Number of Islands (25 min), Kth Largest (20 min), Climbing Stairs (15 min). Fill the Week 4 review form and the DSA tracker.", "project": "Push all December code to 'dsa-python' on GitHub with a README listing patterns learned.", "hours": 5.0, "split": [["Timed test", 1.5], ["Error analysis", 1], ["Re-learn", 1.5], ["Re-solve", 0.5], ["Review form", 0.5]]}, {"date": "2026-12-31", "topic": "MONTHLY ASSESSMENT", "sub": "All DSA topics A to L: arrays, hashmaps, strings, stack, queue, linked lists, binary search, recursion, trees, graphs, heaps, greedy, bits, DP.", "learn": "3-hour timed mixed test (closed notes): 2 easy + 3 easy-to-medium + 1 medium problem. Score with the rubric in the tracker section, then analyse every miss.", "practice": "Re-solve each missed problem within 24 hours without looking at the solution. Write the January plan: weak topics, target problem count, SQL start.", "project": "Shortlist two ideas for Project 1 (full-stack app) and list 5 core features for each.", "hours": 5.5, "split": [["Timed test", 3], ["Analysis", 1], ["Re-solve", 1], ["Jan plan", 0.5]]}], "weeks": [{"title": "Week 1: Python Foundations and Core Complexity", "start": "2026-12-03", "end": "2026-12-09"}, {"title": "Week 2: Arrays, HashMaps, Strings, Sliding Window and Stack", "start": "2026-12-10", "end": "2026-12-16"}, {"title": "Week 3: Queue, Linked Lists, Binary Search and Recursion", "start": "2026-12-17", "end": "2026-12-23"}, {"title": "Week 4: Trees, Graphs, Heaps, Greedy, Bits and DP", "start": "2026-12-24", "end": "2026-12-30"}, {"title": "Final Day: Monthly Assessment", "start": "2026-12-31", "end": "2026-12-31"}], "coverage": [["A. Python Foundations", "03-Dec to 07-Dec", "Syntax, collections, strings, sorting, Big O, basic recursion"], ["B. Arrays and HashMaps", "08-Dec to 12-Dec", "Frequency counting, Two Sum, prefix sums, Subarray Sum = K, Kadane, Three Sum, Top K Frequent, Group Anagrams, duplicates, missing/repeated"], ["C. Strings", "13-Dec to 14-Dec", "Palindromes, anagrams, two pointers, sliding window, Longest Substring Without Repeating Characters"], ["D. Stack and Queue", "15-Dec and 17-Dec", "Stack, Min Stack, Valid Parentheses, deque, Circular Queue, monotonic stack, Next Greater Element, BFS idea"], ["E. Linked Lists", "18-Dec to 19-Dec", "Singly and doubly lists, reverse, merge sorted lists, cycle detection, fast and slow pointers"], ["F. Binary Search", "20-Dec to 21-Dec", "First/last occurrence, bounds, rotated array, binary search on answer"], ["G. Recursion and Backtracking", "22-Dec (basics from 07-Dec)", "Base cases, call stack, subsets, permutations"], ["H. Trees", "24-Dec to 25-Dec", "Terminology, traversals, level order, height, basic tree problems"], ["I. Graph Fundamentals", "26-Dec", "Adjacency list, BFS, DFS, basic traversal problems"], ["J. Heaps and Sorting", "27-Dec", "Min/max heap, heapq, Top K, merge sort, quick sort, complexity"], ["K. Greedy, Bits, Math", "28-Dec", "Greedy basics, AND/OR/XOR, bit masks, GCD, LCM, primes, factorial"], ["L. Basic Dynamic Programming", "29-Dec", "Memoization, tabulation, beginner DP examples"], ["M. Problem-solving method", "Every day; ladders in Appendix", "Brute force, improved, optimal; complexity; edge cases; follow-ups"], ["Revision and assessment", "09, 16, 23, 30, 31-Dec", "Weekly checkpoints and the monthly assessment"]], "ladders": [["Two Sum (LC 1)", "Two nested loops. O(n²) time, O(1) space.", "Sort a copy of (value, index) + two pointers. O(n log n).", "One pass with dict value → index. O(n) time, O(n) space.", "Sorted input? Use two pointers with O(1) space. Duplicates? Check the complement before storing."], ["Subarray Sum = K (LC 560)", "All (i, j) pairs, sum each. O(n³), or O(n²) with a running sum.", "Prefix sum array, compare pairs. O(n²).", "Running prefix + dict of prefix counts; add count[prefix - k]. O(n), O(n).", "Seed dict with {0: 1}. Negatives break sliding window, so hashmap is needed."], ["Maximum Subarray (LC 53)", "Check every subarray. O(n²).", "Divide and conquer. O(n log n).", "Kadane: best_ending_here = max(x, best_ending_here + x). O(n), O(1).", "All negatives. Return the subarray indices too."], ["3Sum (LC 15)", "Three loops with a set of triples. O(n³).", "Fix i, hashmap for the pair. O(n²), O(n).", "Sort, fix i, two pointers, skip duplicates. O(n²), O(1) extra.", "Skip duplicates for all three positions. Why sorting is allowed here but not in Two Sum indices."], ["Group Anagrams (LC 49)", "Compare every pair of words. O(n² · k).", "Key = sorted word. O(n · k log k).", "Key = 26-count tuple. O(n · k).", "Unicode input? Key choice changes. Why a list cannot be a dict key."], ["Longest Substring Without Repeating (LC 3)", "All substrings, check uniqueness. O(n³).", "Window with a set, shrink from the left. O(n).", "Dict of last index; jump left pointer. O(n), O(min(n, alphabet)).", "Update left = max(left, last[c] + 1). Empty string."], ["Valid Parentheses / Min Stack", "Repeatedly remove '()', '[]', '{}'. O(n²).", "Stack of opening brackets. O(n).", "Same stack with early exit on odd length. Min Stack: store (value, min) for O(1) getMin.", "Closing bracket on empty stack. Leftover openings."], ["Next Greater Element (LC 496)", "For each element scan right. O(n²).", "Precompute greater values per index. O(n²) worst.", "Monotonic decreasing stack. O(n), O(n).", "Circular array variant. Equal elements."], ["Cycle in Linked List (LC 141)", "Visited list. O(n²).", "Visited set of nodes. O(n) time, O(n) space.", "Floyd: slow 1 step, fast 2 steps. O(n), O(1).", "Find where the cycle starts (LC 142). Why they must meet."], ["Search Rotated Array (LC 33)", "Linear scan. O(n).", "Find pivot, then binary search both halves. O(log n), two passes.", "Single binary search deciding the sorted half. O(log n).", "Duplicates (LC 81) degrade to O(n). Off-by-one in range checks."], ["Subsets (LC 78)", "Generate all bitmasks 0 to 2ⁿ-1. O(n · 2ⁿ).", "Iterative: add each element to all existing subsets.", "Backtracking: choose, explore, unchoose. O(n · 2ⁿ).", "Subsets with duplicates (sort + skip). Copy the path list before appending."], ["Top K Frequent (LC 347)", "Count, sort by frequency. O(n log n).", "Min-heap of size K. O(n log k).", "Bucket sort by frequency. O(n).", "Ties? K larger than distinct count?"], ["Climbing Stairs / House Robber", "Plain recursion. O(2ⁿ).", "Memoized recursion or dp array. O(n), O(n).", "Two rolling variables. O(n), O(1).", "State the recurrence in words first. Base cases for n = 0 and 1."]], "tracker": ["Python Foundations", "Arrays and HashMaps", "Strings", "Stack and Queue", "Linked Lists", "Binary Search", "Recursion", "Trees", "Graph Basics", "Heaps and Sorting", "Greedy and Bit Manipulation", "Basic Dynamic Programming"], "skills": ["DSA understanding (can I explain each pattern?)", "Independent problem-solving (problems solved without hints)", "Coding speed and accuracy (time per problem, bugs)", "Complexity analysis (stated correctly for every solution)", "Python fluency (built-ins, collections, heapq, bisect)", "Edge-case handling (empty, single, duplicates, negatives)"]};
+const KEY = "gs-dsa-dec2026-v1";
+let state = {done:{}, notes:{}, dsa:{}, score:{}};
+try { const s = localStorage.getItem(KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+const $ = (s, r=document) => r.querySelector(s);
+const el = (t, props={}, kids=[]) => { const e = document.createElement(t); for (const k in props){ if(k==="class") e.className=props[k]; else if(k==="text") e.textContent=props[k]; else e.setAttribute(k, props[k]); } kids.forEach(c=>e.append(c)); return e; };
+const fmtDate = iso => { const d = new Date(iso+"T00:00:00"); return d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).replace(/ /g,"-"); };
+const dow = iso => new Date(iso+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long"});
+const isoToday = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+let weekFilter = "all", query = "";
+
+function section(label, text){ return el("div",{},[el("h4",{text:label}), el("p",{text:text})]); }
+
+function renderDays(){
+  const host = $("#days"); host.replaceChildren();
+  const today = isoToday();
+  DATA.weeks.forEach((w, wi) => {
+    if (weekFilter !== "all" && String(wi) !== weekFilter) return;
+    const items = DATA.days.filter(d => d.date >= w.start && d.date <= w.end).filter(d => !query || (d.topic+" "+d.sub+" "+d.learn+" "+d.practice).toLowerCase().includes(query));
+    if (!items.length) return;
+    host.append(el("h3",{text:w.title, style:"font-family:var(--serif);font-size:19px;margin:20px 0 10px"}));
+    items.forEach(d => {
+      const isChk = /CHECKPOINT|ASSESSMENT/.test(d.topic);
+      const card = el("div",{class:"day"+(isChk?" chk":"")+(state.done[d.date]?" done":"")+(d.date===today?" today":"")});
+      const cb = el("input",{type:"checkbox", id:"cb-"+d.date, "aria-label":"Mark "+fmtDate(d.date)+" complete"});
+      cb.checked = !!state.done[d.date];
+      cb.addEventListener("change", () => { state.done[d.date] = cb.checked; save(); card.classList.toggle("done", cb.checked); stats(); });
+      const head = el("button",{class:"dh", type:"button", "aria-expanded":"false"},[
+        el("div",{class:"dd"},[document.createTextNode(fmtDate(d.date)), el("small",{text:dow(d.date)})]),
+        el("div",{class:"dt"},[el("strong",{text:d.topic}), el("span",{text:d.sub.length>110? d.sub.slice(0,107)+"...": d.sub})]),
+        ...(isChk?[el("span",{class:"badge",text:/ASSESSMENT/.test(d.topic)?"ASSESSMENT":"CHECKPOINT"})]:[]),
+        el("span",{class:"hrs",text:d.hours+" h"})
+      ]);
+      head.addEventListener("click", () => { const o = card.classList.toggle("open"); head.setAttribute("aria-expanded", o); });
+      const cbl = el("label",{class:"cb",for:"cb-"+d.date},[cb, document.createTextNode("Done")]);
+      const row = el("div",{class:"row"},[head, cbl]);
+      const split = el("div",{class:"split"}, d.split.map(s => el("span",{text:s[0]+" "+s[1]})));
+      const body = el("div",{class:"body"},[
+        section("Exact subtopics", d.sub), section("Learning tasks", d.learn), section("Practice tasks", d.practice),
+        section("Project tasks", d.project === "None" ? "None this month. Projects start in January." : d.project),
+        el("div",{},[el("h4",{text:"Time allocation (h)"}), split])
+      ]);
+      card.append(row, body); host.append(card);
+    });
+    if (wi < 4 && (weekFilter === "all" || String(wi) === weekFilter) && !query) {
+      const id = "w"+wi;
+      const grid = el("div",{class:"grid"});
+      [["Topics not understood","u"],["Problems solved this week","p"],["Weak areas","w"],["Next week's targets","n"]].forEach(([lab,k]) => {
+        const ta = el("textarea",{id:id+k, rows:"2"}); ta.value = (state.notes[id+k]||"");
+        ta.addEventListener("input", () => { state.notes[id+k] = ta.value; save(); });
+        grid.append(el("div",{},[el("label",{for:id+k,text:lab}), ta]));
+      });
+      host.append(el("div",{class:"review"},[el("h3",{text:"Week "+(wi+1)+" review"}), el("p",{class:"note",text:"Fill in on the checkpoint day. SQL and projects are not scheduled in December."}), grid]));
+    }
+  });
+  if (!host.children.length) host.append(el("p",{class:"lead",text:"No days match that search."}));
+}
+
+function stats(){
+  const total = DATA.days.length; let n = 0, h = 0;
+  DATA.days.forEach(d => { if (state.done[d.date]) { n++; h += d.hours; } });
+  $("#sDays").textContent = n+" / "+total; $("#barDays").style.width = (n/total*100)+"%";
+  $("#sHours").textContent = h % 1 ? h.toFixed(1) : h;
+  const nx = DATA.days.find(d => !state.done[d.date]);
+  $("#sNext").textContent = nx ? fmtDate(nx.date).slice(0,6) : "All done";
+  const t = isoToday(); const last = DATA.days[total-1].date, first = DATA.days[0].date;
+  let left;
+  if (t < first) left = total; else if (t > last) left = 0; else left = Math.round((new Date(last)-new Date(t))/86400000)+1;
+  $("#sLeft").textContent = left;
+}
+
+function tabs(){
+  const host = $("#tabs");
+  const opts = [["all","All"],["0","Week 1"],["1","Week 2"],["2","Week 3"],["3","Week 4"],["4","31 Dec"]];
+  opts.forEach(([v,l]) => {
+    const b = el("button",{class:"tab",type:"button","aria-pressed":v===weekFilter,text:l});
+    b.addEventListener("click", () => { weekFilter = v; host.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-pressed", x===b)); renderDays(); });
+    host.append(b);
+  });
+  $("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderDays(); });
+}
+
+function coverage(){
+  const tb = $("#covT tbody");
+  DATA.coverage.forEach(r => tb.append(el("tr",{},[el("td",{text:r[0]}), el("td",{class:"mono",text:r[1]}), el("td",{text:r[2]})])));
+}
+function ladders(){
+  const host = $("#lad");
+  DATA.ladders.forEach(r => {
+    const d = el("details",{class:"ladder"},[el("summary",{text:r[0]}),
+      el("div",{class:"lg"},[section("1 Brute force", r[1]), section("2 Improved", r[2]), section("3 Optimal", r[3]), section("Follow-ups and mistakes", r[4])])]);
+    host.append(d);
+  });
+}
+function dsaTracker(){
+  const tb = $("#dsaT tbody"); const cols = ["Learned","Implemented","Easy","Medium","Revised"];
+  DATA.tracker.forEach((t,i) => {
+    const tr = el("tr",{},[el("td",{text:t})]);
+    cols.forEach((c,j) => {
+      const k = i+"-"+j; const cb = el("input",{type:"checkbox","aria-label":t+" "+c}); cb.checked = !!state.dsa[k];
+      cb.addEventListener("change", () => { state.dsa[k] = cb.checked; save(); });
+      tr.append(el("td",{class:"c"},[cb]));
+    });
+    tb.append(tr);
+  });
+}
+function scorecard(){
+  const host = $("#score");
+  DATA.skills.forEach((s,i) => {
+    const sel = el("select",{id:"sc"+i,"aria-label":s}); sel.append(el("option",{value:"",text:"Not scored"}));
+    for (let v=1; v<=5; v++) sel.append(el("option",{value:v,text:v+" of 5"}));
+    sel.value = state.score[i] || "";
+    sel.addEventListener("change", () => { state.score[i] = sel.value; save(); });
+    host.append(el("div",{},[el("label",{for:"sc"+i,text:s}), el("br"), sel]));
+  });
+}
+$("#reset").addEventListener("click", function(){
+  if (this.dataset.armed !== "1") { this.dataset.armed = "1"; this.textContent = "Click again to erase all progress"; setTimeout(()=>{ this.dataset.armed="0"; this.textContent="Reset all saved progress"; }, 4000); return; }
+  state = {done:{}, notes:{}, dsa:{}, score:{}}; save(); location.reload();
+});
+tabs(); renderDays(); stats(); coverage(); ladders(); dsaTracker(); scorecard();
+</script>
+</body>
+</html>
